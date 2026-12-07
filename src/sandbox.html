@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeTool sandbox</title>
+  <style>
+    /* Baseline the sandbox so tools inherit sensible, theme-aware defaults.
+       The host pushes resolved theme variables in via the init message. */
+    :root {
+      color-scheme: dark;
+      --dt-bg: #16161a;
+      --dt-surface: #202027;
+      --dt-border: #34343d;
+      --dt-ink: #f4f4f6;
+      --dt-muted: #a6a6b0;
+      --dt-accent: #c9f24d;
+      --dt-accent-ink: #1b2206;
+      --dt-radius: 12px;
+      --dt-font: ui-sans-serif, system-ui, "Segoe UI Variable Display", "Segoe UI", -apple-system, Roboto, sans-serif;
+      --dt-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: var(--dt-bg);
+      color: var(--dt-ink);
+      font-family: var(--dt-font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    #root { min-height: 100%; padding: 20px; }
+    /* Sensible defaults so unstyled tools still look intentional */
+    #root :where(h1,h2,h3) { line-height: 1.15; letter-spacing: -0.01em; }
+    #root :where(button) {
+      font: inherit; cursor: pointer; color: var(--dt-accent-ink);
+      background: var(--dt-accent); border: 0; border-radius: 10px;
+      padding: 9px 14px; font-weight: 600; transition: transform 140ms cubic-bezier(.23,1,.32,1), filter 140ms;
+    }
+    #root :where(button):active { transform: scale(.97); }
+    #root :where(button):hover { filter: brightness(1.05); }
+    #root :where(button.secondary, button[data-variant=secondary]) {
+      background: var(--dt-surface); color: var(--dt-ink); border: 1px solid var(--dt-border);
+    }
+    #root :where(input,textarea,select) {
+      font: inherit; color: var(--dt-ink); background: var(--dt-surface);
+      border: 1px solid var(--dt-border); border-radius: 10px; padding: 9px 12px; width: 100%;
+    }
+    #root :where(input,textarea,select):focus-visible { outline: 2px solid var(--dt-accent); outline-offset: 1px; }
+    #root :where(a) { color: var(--dt-accent); }
+    #root :where(label) { color: var(--dt-muted); font-size: 13px; }
+    ::placeholder { color: var(--dt-muted); }
+
+    /* Crash screen rendered by sandbox.js when tool code throws */
+    .dt-crash {
+      margin: 16px; padding: 16px 18px; border-radius: 12px;
+      background: color-mix(in oklab, #ff5a5a 14%, var(--dt-surface));
+      border: 1px solid color-mix(in oklab, #ff5a5a 45%, transparent);
+      color: var(--dt-ink); font-family: var(--dt-mono); font-size: 12.5px;
+    }
+    .dt-crash b { font-family: var(--dt-font); display: block; margin-bottom: 6px; font-size: 13px; }
+    .dt-crash pre { margin: 8px 0 0; white-space: pre-wrap; word-break: break-word; opacity: .85; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="sandbox.js"></script>
+</body>
+</html>

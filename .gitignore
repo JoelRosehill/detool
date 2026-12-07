@@ -1,0 +1,17 @@
+# Local agent settings contain absolute paths
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Runtime data
+*.log
+tool-data.json
+bridge-token.txt
+
+# OS clutter
+.DS_Store
+Thumbs.db

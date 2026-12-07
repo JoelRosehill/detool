@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "DeTool — AI New Tab",
+  "version": "1.0.0",
+  "description": "An AI-extensible new tab. Generate self-contained tools with any LLM, paste them in, and run them in a secure sandbox.",
+  "author": "DeTool",
+  "minimum_chrome_version": "114",
+  "chrome_url_overrides": {
+    "newtab": "src/newtab.html"
+  },
+  "permissions": [
+    "clipboardWrite"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "sandbox": {
+    "pages": ["src/sandbox.html"]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https: http: ws: wss:; frame-src 'self'; child-src 'self';",
+    "sandbox": "sandbox allow-scripts allow-forms allow-modals allow-popups allow-pointer-lock; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline' 'self'; img-src * data: blob:; font-src * data:; media-src * data: blob:; connect-src *;"
+  }
+}

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>New Tab</title>
+  <link rel="stylesheet" href="newtab.css" />
+</head>
+<body>
+  <a class="skip-link" href="#tools">Skip to tools</a>
+
+  <div class="app">
+    <!-- Top bar: clock + greeting + global actions -->
+    <header class="topbar">
+      <div class="topbar__clock">
+        <time id="clock" class="clock">--:--</time>
+        <div class="topbar__meta">
+          <span id="greeting" class="greeting">Welcome back</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span id="date" class="date">—</span>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <button class="icon-btn" id="btn-theme" type="button" title="Toggle theme" aria-label="Toggle theme">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2m9-9h-2M5 12H3m14.95 6.95-1.4-1.4M7.46 7.46 6.05 6.05m11.9 0-1.41 1.41M7.46 16.54l-1.41 1.41M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-settings" type="button" title="Settings" aria-label="Settings">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Command bar -->
+    <section class="command" aria-label="Command bar">
+      <div class="search">
+        <svg class="search__icon i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"/></svg>
+        <input id="search" type="search" class="search__input" placeholder="Search tools…  (press /)" autocomplete="off" spellcheck="false" aria-label="Search tools" />
+        <kbd class="search__kbd">/</kbd>
+      </div>
+      <div class="command__actions">
+        <button class="btn btn--ghost" id="btn-prompt" type="button">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+          <span>Copy AI prompt</span>
+        </button>
+        <button class="btn btn--primary" id="btn-add" type="button">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Add tool</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Tools grid -->
+    <main id="tools" class="grid" aria-label="Your tools"></main>
+
+    <!-- Empty state -->
+    <section id="empty" class="empty" hidden>
+      <div class="empty__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2v4m0 12v4m10-10h-4M6 12H2m15.07-7.07-2.83 2.83M9.76 14.24l-2.83 2.83m0-12.14 2.83 2.83m4.48 4.48 2.83 2.83"/></svg>
+      </div>
+      <h1 class="empty__title">Build your own tools with AI</h1>
+      <p class="empty__sub">Three steps. No coding. Every tool runs locally in a hardened sandbox.</p>
+      <ol class="steps">
+        <li class="step"><span class="step__n">1</span><div><b>Copy the prompt</b><span>Paste it into ChatGPT, Claude, or Gemini with what you want.</span></div></li>
+        <li class="step"><span class="step__n">2</span><div><b>Copy the JSON it returns</b><span>The AI replies with one DeTool block — the tool's blueprint.</span></div></li>
+        <li class="step"><span class="step__n">3</span><div><b>Paste it here</b><span>A new tool button appears. Click to run it instantly.</span></div></li>
+      </ol>
+      <div class="empty__actions">
+        <button class="btn btn--primary btn--lg" data-action="prompt" type="button">Copy AI prompt</button>
+        <button class="btn btn--ghost btn--lg" data-action="add" type="button">I already have JSON</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+  <!-- ───────────────────────── Dialogs ───────────────────────── -->
+
+  <!-- Prompt builder -->
+  <dialog id="dlg-prompt" class="dlg">
+    <form method="dialog" class="dlg__form">
+      <header class="dlg__head">
+        <div>
+          <h2 class="dlg__title">Copy AI prompt</h2>
+          <p class="dlg__desc">Describe the tool. We wrap it in a strict prompt so the AI returns valid DeTool JSON.</p>
+        </div>
+        <button class="icon-btn" value="cancel" aria-label="Close">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <label class="field">
+        <span class="field__label">What should the tool do?</span>
+        <textarea id="prompt-task" class="textarea textarea--sm" rows="3" placeholder="e.g. A notes tool that saves entries to my home server at HOME_SERVER and lists them back."></textarea>
+      </label>
+
+      <div class="field">
+        <div class="field__row">
+          <span class="field__label">Generated prompt</span>
+          <div class="chips" role="group" aria-label="AI shortcuts">
+            <a class="chip" id="open-claude" target="_blank" rel="noopener">Claude ↗</a>
+            <a class="chip" id="open-chatgpt" target="_blank" rel="noopener">ChatGPT ↗</a>
+            <a class="chip" id="open-gemini" target="_blank" rel="noopener">Gemini ↗</a>
+          </div>
+        </div>
+        <pre id="prompt-out" class="codebox" tabindex="0"></pre>
+      </div>
+
+      <footer class="dlg__foot">
+        <button class="btn btn--ghost" value="cancel" type="submit">Close</button>
+        <button class="btn btn--ghost" id="prompt-to-add" type="button">I have the JSON →</button>
+        <button class="btn btn--primary" id="prompt-copy" type="button">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4M15 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Z"/></svg>
+          <span>Copy prompt</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Add / import tool -->
+  <dialog id="dlg-add" class="dlg">
+    <form method="dialog" class="dlg__form">
+      <header class="dlg__head">
+        <div>
+          <h2 class="dlg__title" id="add-title">Add tool</h2>
+          <p class="dlg__desc">Paste what the AI returned — the <code>@@DETOOL@@</code> block (recommended, needs no escaping) or JSON.</p>
+        </div>
+        <button class="icon-btn" value="cancel" aria-label="Close">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <label class="field">
+        <span class="field__label">Tool code</span>
+        <textarea id="add-json" class="textarea textarea--mono" rows="10" placeholder="@@DETOOL@@&#10;name: My Tool&#10;icon: 🛠️&#10;description: what it does&#10;@@CSS@@&#10;...&#10;@@HTML@@&#10;...&#10;@@JS@@&#10;...&#10;@@END@@" spellcheck="false"></textarea>
+      </label>
+
+      <div id="add-feedback" class="feedback" hidden></div>
+      <div id="add-preview" class="preview" hidden></div>
+
+      <footer class="dlg__foot">
+        <button class="btn btn--ghost" value="cancel" type="submit">Cancel</button>
+        <button class="btn btn--ghost" id="add-validate" type="button">Validate</button>
+        <button class="btn btn--primary" id="add-save" type="button" disabled>Add tool</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog id="dlg-settings" class="dlg dlg--wide">
+    <form method="dialog" class="dlg__form">
+      <header class="dlg__head">
+        <div>
+          <h2 class="dlg__title">Settings</h2>
+          <p class="dlg__desc">Shared variables and allowed servers are available to every tool you run.</p>
+        </div>
+        <button class="icon-btn" value="cancel" aria-label="Close">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <section class="set">
+        <h3 class="set__title">Appearance</h3>
+        <div class="seg" role="radiogroup" aria-label="Theme">
+          <button type="button" class="seg__opt" data-theme-opt="dark">Dark</button>
+          <button type="button" class="seg__opt" data-theme-opt="light">Light</button>
+          <button type="button" class="seg__opt" data-theme-opt="system">System</button>
+        </div>
+      </section>
+
+      <section class="set">
+        <h3 class="set__title">Environment variables</h3>
+        <p class="set__hint">Reusable values for your tools — server addresses, usernames, API keys. Mark a value <b>secret</b> to hide it from tool code; tools reference it as <code>{{NAME}}</code> in <code>DeTool.fetch</code> and the host fills it in.</p>
+        <div id="env-list" class="kv-list"></div>
+        <div class="kv-add">
+          <input id="env-name" class="input input--mono" placeholder="HOME_SERVER" aria-label="Variable name" />
+          <input id="env-value" class="input" placeholder="http://192.168.1.10:8080" aria-label="Variable value" />
+          <label class="check"><input id="env-secret" type="checkbox" /><span>Secret</span></label>
+          <button id="env-add" class="btn btn--primary" type="button">Add</button>
+        </div>
+      </section>
+
+      <section class="set">
+        <h3 class="set__title">Allowed servers</h3>
+        <p class="set__hint">Tools may call <code>DeTool.fetch</code> to these origins (CORS bypassed via the extension). Adding one asks the browser for permission to that host only.</p>
+        <div id="server-list" class="kv-list"></div>
+        <div class="kv-add">
+          <input id="server-origin" class="input input--mono" placeholder="http://192.168.1.10:8080" aria-label="Server origin" />
+          <button id="server-add" class="btn btn--primary" type="button">Allow</button>
+        </div>
+      </section>
+
+      <section class="set">
+        <h3 class="set__title">Data</h3>
+        <p class="set__hint">Everything lives locally in this browser profile. Back it up or move it to another machine.</p>
+        <div class="set__row">
+          <button id="data-export" class="btn btn--ghost" type="button">Export all tools</button>
+          <button id="data-import" class="btn btn--ghost" type="button">Import tools…</button>
+          <button id="data-reset" class="btn btn--danger-ghost" type="button">Reset everything</button>
+          <input id="data-file" type="file" accept="application/json" hidden />
+        </div>
+      </section>
+
+      <footer class="dlg__foot">
+        <button class="btn btn--primary" value="cancel" type="submit">Done</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Tool runner -->
+  <dialog id="runner" class="runner">
+    <header class="runner__bar">
+      <div class="runner__id">
+        <span id="runner-icon" class="runner__icon" aria-hidden="true"></span>
+        <span id="runner-name" class="runner__name">Tool</span>
+        <span id="runner-badge" class="runner__badge" hidden>network</span>
+      </div>
+      <div class="runner__controls">
+        <button class="icon-btn" id="runner-reload" type="button" title="Reload tool" aria-label="Reload tool">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+        </button>
+        <button class="icon-btn" id="runner-edit" type="button" title="Edit JSON" aria-label="Edit tool">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+        <button class="icon-btn" id="runner-close" type="button" title="Close (Esc)" aria-label="Close tool">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="runner__stage">
+      <div id="runner-mount" class="runner__mount"></div>
+      <div id="runner-status" class="runner__status" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- Card template -->
+  <template id="tpl-card">
+    <article class="card" tabindex="0" role="button">
+      <div class="card__top">
+        <span class="card__icon" aria-hidden="true"></span>
+        <button class="card__menu icon-btn icon-btn--sm" type="button" aria-label="Tool actions" title="Actions">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM12 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+        </button>
+      </div>
+      <h3 class="card__name"></h3>
+      <p class="card__desc"></p>
+    </article>
+  </template>
+
+  <!-- Context menu -->
+  <div id="ctx" class="ctx" hidden role="menu">
+    <button class="ctx__item" data-ctx="run" role="menuitem">Run</button>
+    <button class="ctx__item" data-ctx="edit" role="menuitem">Edit JSON</button>
+    <button class="ctx__item" data-ctx="export" role="menuitem">Export</button>
+    <div class="ctx__sep"></div>
+    <button class="ctx__item ctx__item--danger" data-ctx="delete" role="menuitem">Delete</button>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

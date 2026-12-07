@@ -1,0 +1,16 @@
+{
+  "toolName": "Home Server Ping",
+  "icon": "📡",
+  "description": "Checks whether your home server is reachable and how fast it responds.",
+  "permissions": {
+    "network": [
+      "{{HOME_SERVER}}"
+    ],
+    "env": [
+      "HOME_SERVER"
+    ]
+  },
+  "css": ".pg{display:flex;flex-direction:column;gap:12px}\n.pg h2{margin:0;font-size:16px}\n.pg__row{display:flex;gap:8px}\n.pg__row input{flex:1}\n.pg__hint{color:var(--dt-muted);font-size:12px}\n.ping-out{font-family:var(--dt-mono);font-size:14px;padding:12px 14px;border-radius:var(--dt-radius);background:var(--dt-surface);border:1px solid var(--dt-border)}\n.ping-out.ok{color:#7ee787}.ping-out.bad{color:#ff7b72}",
+  "html": "<div class=\"pg\">\n  <h2>Home Server Ping</h2>\n  <p class=\"pg__hint\" id=\"ping-hint\">…</p>\n  <div class=\"pg__row\"><input id=\"ping-path\" placeholder=\"/ (optional path)\" /><button id=\"ping-btn\">Ping</button></div>\n  <div class=\"ping-out\" id=\"ping-out\">No result yet.</div>\n</div>",
+  "javascript": "const out = root.querySelector('#ping-out');\nconst btn = root.querySelector('#ping-btn');\nconst pathInput = root.querySelector('#ping-path');\nconst hint = root.querySelector('#ping-hint');\nconst server = await DeTool.env.get('HOME_SERVER');\nhint.textContent = server ? ('Target: ' + server) : 'Set HOME_SERVER in Settings → Environment variables, then allow that origin under Allowed servers.';\nasync function ping(){\n  out.className = 'ping-out'; out.textContent = '…';\n  const start = performance.now();\n  btn.disabled = true;\n  try {\n    const res = await DeTool.fetch('{{HOME_SERVER}}' + (pathInput.value || ''));\n    const ms = Math.round(performance.now() - start);\n    out.className = 'ping-out ' + (res.ok ? 'ok' : 'bad');\n    out.textContent = (res.ok ? '● ' : '○ ') + res.status + ' ' + (res.statusText || '') + '  ·  ' + ms + ' ms';\n  } catch (e) {\n    out.className = 'ping-out bad'; out.textContent = '✕ ' + e.message;\n  } finally { btn.disabled = false; }\n}\nbtn.addEventListener('click', ping);"
+}

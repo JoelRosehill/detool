@@ -1,0 +1,8 @@
+{
+  "toolName": "Scratchpad",
+  "icon": "📝",
+  "description": "A quick notepad that autosaves to this tool's local storage.",
+  "css": ".sp{display:flex;flex-direction:column;gap:10px;height:100%}\n.sp h2{margin:0;font-size:16px}\n.sp textarea{flex:1;min-height:240px;resize:none;font-family:var(--dt-mono);line-height:1.6}\n.sp__bar{display:flex;justify-content:space-between;color:var(--dt-muted);font-size:12px}",
+  "html": "<div class=\"sp\">\n  <h2>Scratchpad</h2>\n  <textarea id=\"sp\" placeholder=\"Start typing — it saves as you go.\"></textarea>\n  <div class=\"sp__bar\"><span id=\"sp-count\">0 words</span><span id=\"sp-status\">ready</span></div>\n</div>",
+  "javascript": "const ta = root.querySelector('#sp');\nconst status = root.querySelector('#sp-status');\nconst count = root.querySelector('#sp-count');\nlet t;\nconst words = (s) => { s = s.trim(); return s ? s.split(/\\s+/).length : 0; };\nasync function load(){ const v = await DeTool.storage.get('text'); if (v != null) ta.value = v; count.textContent = words(ta.value) + ' words'; }\nta.addEventListener('input', () => {\n  count.textContent = words(ta.value) + ' words';\n  status.textContent = 'saving…';\n  clearTimeout(t);\n  t = setTimeout(async () => { await DeTool.storage.set('text', ta.value); status.textContent = 'saved'; }, 400);\n});\nload();"
+}
