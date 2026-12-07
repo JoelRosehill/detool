@@ -1,4 +1,17 @@
-# DeTool — an AI-extensible new tab
+<h1 align="center">DeTool</h1>
+
+<p align="center">
+  <em>An AI-extensible new tab page: describe a tool, paste the generated JSON and run it in a local sandbox.</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/language-javascript-f7df1e?style=flat-square&labelColor=0a0a0a">
+  <img src="https://img.shields.io/badge/form-browser%20extension-8a8a8a?style=flat-square&labelColor=0a0a0a">
+  <img src="https://img.shields.io/badge/runtime-local%20sandbox-3fb950?style=flat-square&labelColor=0a0a0a">
+  <img src="https://img.shields.io/badge/tools-ai%20generated-6b46c1?style=flat-square&labelColor=0a0a0a">
+</p>
+
+---
 
 DeTool replaces your browser's new-tab page with a fast, dark command surface
 where you **build your own tools using any AI**. Describe a tool in plain
